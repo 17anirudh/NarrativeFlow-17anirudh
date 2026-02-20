@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@layer base {
+  :root {
+    --background: 0a0a0f;
+    --foreground: f8fafc;
+  }
+
+  html {
+    @apply bg-background text-text-primary antialiased;
+  }
+
+  body {
+    @apply bg-background min-h-screen;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-background-secondary;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-surface-border rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-text-tertiary;
+  }
+
+  /* Selection */
+  ::selection {
+    @apply bg-accent/30 text-text-primary;
+  }
+}
+
+@layer components {
+  /* Glass morphism */
+  .glass {
+    @apply bg-surface/80 backdrop-blur-glass border border-surface-border/50;
+  }
+
+  /* Cards */
+  .glass-card {
+    @apply glass rounded-xl shadow-lg;
+  }
+
+  /* Editor specific */
+  .ProseMirror {
+    @apply outline-none min-h-[500px];
+  }
+  
+  .ProseMirror p.is-editor-empty:first-child::before {
+    color: #64748b;
+    content: attr(data-placeholder);
+    float: left;
+    height: 0;
+    pointer-events: none;
+  }
+
+  .nav-item {
+    @apply flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-lg text-text-secondary hover:text-text-primary hover:bg-surface-hover transition-colors;
+  }
+  
+  .nav-item-active {
+    @apply bg-accent/10 text-accent;
+  }
+}
+
